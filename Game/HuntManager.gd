@@ -68,11 +68,12 @@ func complete_current_target() -> void:
 
 	target.despawn()
 
-	# Capturar al objetivo es el evento que libera el bloqueo de forma: permite
-	# volver al perro para continuar la caza con sigilo. Se usa unlock y no
-	# clear_discovery para que el descubrimiento ya ocurrido no vuelva a bloquear
-	# la forma al reposicionar a los NPC en su spawn.
-	GameState.unlock_form_change()
+	# Capturar al objetivo devuelve el estado global a su condición inicial de
+	# sigilo: se limpia el descubrimiento y se desbloquea el cambio de forma.
+	# Se usa clear_discovery (no solo unlock) para que los NPC reposicionados en
+	# el reset no hereden un descubrimiento ya resuelto. Es seguro hacerlo aquí,
+	# en mitad de la cinemática: clear_discovery no toca la pausa ni la forma.
+	GameState.clear_discovery()
 
 	target_captured.emit(target)
 
@@ -216,6 +217,11 @@ func _connect_escaped_signal(npc: NPCBase) -> void:
 func _on_npc_escaped(npc: NPCBase) -> void:
 	if npc != current_target:
 		return
+
+	# El objetivo llegó a su zona segura: la partida vuelve al estado inicial de
+	# sigilo, igual que ocurre al capturarlo. Solo se limpia GameState; el resto
+	# del flujo de caza (NPC y selección de objetivo) se deja como estaba.
+	GameState.clear_discovery()
 
 	# El NPC está a punto de desaparecer: soltar el objetivo y elegir otro.
 	_set_current_target(null)

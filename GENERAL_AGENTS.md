@@ -21,7 +21,7 @@ Implementar el estado global del jugador, el descubrimiento por parte de los NPC
   - se bloquea el cambio de forma;
   - todos los NPC son alertados;
   - todos huyen a su zona segura, excepto el objetivo de caza.
-- El bloqueo de forma permanece hasta que un evento futuro lo libere.
+- El bloqueo de forma se libera al capturar al objetivo o al escapar este a su zona segura; ambos eventos devuelven `GameState` a su estado inicial de sigilo (no descubierto).
 - El objetivo de caza se elige aleatoriamente entre los NPC enemigos disponibles:
   - al iniciar la partida;
   - después de que el jugador cace al objetivo actual.
@@ -85,7 +85,7 @@ Reglas:
 - `set_form()` debe rechazar el cambio si `is_form_change_locked` es verdadero.
 - `begin_cinematic()` debe pausar el árbol y marcar `is_cinematic_active`.
 - `end_cinematic()` debe reanudar el árbol y limpiar el estado.
-- El evento futuro que desbloquee la forma decidirá si usa `unlock_form_change()` o `clear_discovery()`.
+- La captura y el escape del objetivo usan `clear_discovery()`: limpian el descubrimiento y desbloquean la forma sin tocar la pausa ni la forma activa, por lo que son seguros incluso durante la cinemática de captura.
 
 ### 3.2. `HuntManager` — autoload
 
