@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://bu4bg2kob3kjd"]
 
-[ext_resource type="PackedScene" uid="uid://cqcjfafijyups" path="res://Player/player.tscn" id="1_idffq"]
+[ext_resource type="PackedScene" uid="uid://cqcjfafijyups" path="res://Player/Modelo3D/player.tscn" id="1_idffq"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_w5pvq"]
 

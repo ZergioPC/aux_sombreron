@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://byxow7yhh6ryx"]
+
+[ext_resource type="Texture2D" uid="uid://2w0ge64ruf60" path="res://Entities/Borracho/Texturas/AlbedoTransparency.jpg" id="1_moqbi"]
+[ext_resource type="Texture2D" uid="uid://brbs6uvgqmpr2" path="res://Entities/Borracho/Texturas/Normal.jpg" id="2_qjtdy"]
+
+[resource]
+cull_mode = 2
+albedo_texture = ExtResource("1_moqbi")
+normal_enabled = true
+normal_texture = ExtResource("2_qjtdy")

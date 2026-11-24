@@ -1,5 +1,39 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3 uid="uid://c5wvc0josmkbf"]
 
 [ext_resource type="PackedScene" uid="uid://bdo3ft8bsg41g" path="res://Entities/Borracho/Modelo3D/Borracho_animation.glb" id="1_borracho"]
+[ext_resource type="Material" uid="uid://byxow7yhh6ryx" path="res://Entities/Borracho/Material/Mat_Borracho.tres" id="2_hjotu"]
 
 [node name="Borracho_animation" instance=ExtResource("1_borracho")]
+
+[node name="armL" parent="Borracho/BorrachoRIG/Skeleton3D" index="0"]
+surface_material_override/0 = ExtResource("2_hjotu")
+
+[node name="armR" parent="Borracho/BorrachoRIG/Skeleton3D" index="1"]
+surface_material_override/0 = ExtResource("2_hjotu")
+
+[node name="barba" parent="Borracho/BorrachoRIG/Skeleton3D" index="2"]
+surface_material_override/0 = ExtResource("2_hjotu")
+
+[node name="body" parent="Borracho/BorrachoRIG/Skeleton3D" index="3"]
+surface_material_override/0 = ExtResource("2_hjotu")
+
+[node name="hat" parent="Borracho/BorrachoRIG/Skeleton3D" index="4"]
+surface_material_override/0 = ExtResource("2_hjotu")
+
+[node name="head" parent="Borracho/BorrachoRIG/Skeleton3D" index="5"]
+surface_material_override/0 = ExtResource("2_hjotu")
+
+[node name="hearL" parent="Borracho/BorrachoRIG/Skeleton3D" index="6"]
+surface_material_override/0 = ExtResource("2_hjotu")
+
+[node name="hearR" parent="Borracho/BorrachoRIG/Skeleton3D" index="7"]
+surface_material_override/0 = ExtResource("2_hjotu")
+
+[node name="legL" parent="Borracho/BorrachoRIG/Skeleton3D" index="8"]
+surface_material_override/0 = ExtResource("2_hjotu")
+
+[node name="legR" parent="Borracho/BorrachoRIG/Skeleton3D" index="9"]
+surface_material_override/0 = ExtResource("2_hjotu")
+
+[node name="poncho" parent="Borracho/BorrachoRIG/Skeleton3D" index="10"]
+surface_material_override/0 = ExtResource("2_hjotu")

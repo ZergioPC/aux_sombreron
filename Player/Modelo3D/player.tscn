@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cwhqh4h0r3axf" path="res://Player/sombreron.tscn" id="1_56uwu"]
 [ext_resource type="Script" path="res://Player/Scripts/player.gd" id="1_lfkgb"]
 [ext_resource type="Script" path="res://Player/Scripts/sombreron.gd" id="2_slwb0"]
-[ext_resource type="PackedScene" uid="uid://bmnskqo14y2ye" path="res://Player/perro.tscn" id="2_u4a5d"]
+[ext_resource type="PackedScene" uid="uid://bmnskqo14y2ye" path="res://Player/Modelo3D/perro.tscn" id="2_u4a5d"]
 [ext_resource type="Script" path="res://Player/Scripts/perro.gd" id="3_881ei"]
 [ext_resource type="Script" path="res://Player/Scripts/player_follow_camera.gd" id="4_camera"]
 
