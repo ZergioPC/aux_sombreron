@@ -1,9 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://dt0tlmrnm0flj"]
+[gd_scene load_steps=10 format=3 uid="uid://dt0tlmrnm0flj"]
 
 [ext_resource type="Script" path="res://Game/Cinematics/CinematicController.gd" id="1_ctrl"]
 [ext_resource type="Script" path="res://Game/Cinematics/CinematicDefinition.gd" id="2_53wau"]
 [ext_resource type="Script" path="res://Game/Cinematics/CinematicOcclusionController.gd" id="2_occ"]
 [ext_resource type="Resource" path="res://Game/Cinematics/Definitions/captura_sombreron.tres" id="3_def"]
+[ext_resource type="Resource" path="res://Game/Cinematics/Definitions/descubrimiento_target.tres" id="4_def"]
+[ext_resource type="Resource" path="res://Game/Cinematics/Definitions/target_escapo.tres" id="5_def"]
 
 [sub_resource type="Animation" id="Animation_46yt8"]
 length = 0.001
@@ -255,7 +257,7 @@ _data = {
 [node name="CinematicController" type="Node3D" groups=["cinematic_controller"]]
 process_mode = 3
 script = ExtResource("1_ctrl")
-definitions = Array[ExtResource("2_53wau")]([ExtResource("3_def")])
+definitions = Array[ExtResource("2_53wau")]([ExtResource("3_def"), ExtResource("4_def"), ExtResource("5_def")])
 
 [node name="CameraRig" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

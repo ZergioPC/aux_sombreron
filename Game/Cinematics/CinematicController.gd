@@ -76,6 +76,11 @@ func _ready() -> void:
 	# cinemática. La guarda de estado evita una doble finalización.
 	animation_player.animation_finished.connect(_on_animation_finished)
 
+	# Cinemática de descubrimiento: muestra al objetivo de caza comenzando a
+	# escapar cuando el Sombrerón es descubierto.
+	if not GameState.player_discovered.is_connected(_on_player_discovered):
+		GameState.player_discovered.connect(_on_player_discovered)
+
 
 func _exit_tree() -> void:
 	# Debe ser seguro cerrar la escena durante una cinemática.
@@ -89,9 +94,10 @@ func _exit_tree() -> void:
 
 ## Solicita una cinemática. Devuelve true solo si la secuencia quedó iniciada.
 ##
-## Valida que el objetivo sea el objetivo de caza actual, que exista la
-## definición y que el atacante exponga un CinematicMarker válido. Si falta
-## algo, registra un aviso y devuelve false; el atacante decide el fallback.
+## Valida atacante, definición, marcador y, según la definición, el objetivo.
+## Si falta algo, registra un aviso y devuelve false; el llamador decide el
+## fallback. El parámetro [param target] puede ser null cuando la definición
+## tiene [member CinematicDefinition.requires_target] en false.
 func play_cinematic(
 	attacker: Node3D,
 	target: Node3D,
@@ -105,21 +111,8 @@ func play_cinematic(
 		push_warning("CinematicController: GameState ya marca una cinemática activa.")
 		return false
 
-	if not is_instance_valid(attacker) or not is_instance_valid(target):
-		push_warning("CinematicController: atacante u objetivo no válidos.")
-		return false
-
-	var npc := target as NPCBase
-	if npc == null:
-		push_warning("CinematicController: el objetivo no es un NPCBase.")
-		return false
-
-	if not npc.is_hunt_target:
-		push_warning("CinematicController: el NPC no es objetivo de caza.")
-		return false
-
-	if HuntManager.current_target != npc:
-		push_warning("CinematicController: el NPC no es el objetivo de caza actual.")
+	if not is_instance_valid(attacker):
+		push_warning("CinematicController: el atacante no es válido.")
 		return false
 
 	var definition := _definitions.get(cinematic_id) as CinematicDefinition
@@ -128,6 +121,31 @@ func play_cinematic(
 			"CinematicController: no existe la definición '%s'." % cinematic_id
 		)
 		return false
+
+	var npc: NPCBase = null
+	if definition.requires_target:
+		if not is_instance_valid(target):
+			push_warning("CinematicController: el objetivo no es válido.")
+			return false
+
+		npc = target as NPCBase
+		if npc == null:
+			push_warning("CinematicController: el objetivo no es un NPCBase.")
+			return false
+
+		if definition.requires_hunt_target:
+			if not npc.is_hunt_target:
+				push_warning("CinematicController: el NPC no es objetivo de caza.")
+				return false
+
+			if HuntManager.current_target != npc:
+				push_warning(
+					"CinematicController: el NPC no es el objetivo de caza actual."
+				)
+				return false
+	elif is_instance_valid(target):
+		# Permite pasar un objetivo opcional aunque la definición no lo exija.
+		npc = target as NPCBase
 
 	var marker := _get_attacker_marker(attacker)
 	if marker == null:
@@ -190,10 +208,11 @@ func _prepare(attacker: Node3D, target: NPCBase, marker: Marker3D) -> void:
 	if attacker.has_method(&"begin_cinematic"):
 		attacker.begin_cinematic(_current_definition.attacker_animation)
 
-	var target_player := _get_character_animation_player(target)
-	_track_animation_player(target_player)
-	if target.has_method(&"begin_cinematic"):
-		target.begin_cinematic(_current_definition.target_animation)
+	if target != null and is_instance_valid(target):
+		var target_player := _get_character_animation_player(target)
+		_track_animation_player(target_player)
+		if target.has_method(&"begin_cinematic"):
+			target.begin_cinematic(_current_definition.target_animation)
 
 	# Ancla global del rig y transform local de referencia para CameraMotion.
 	camera_rig.global_transform = marker.global_transform
@@ -220,8 +239,12 @@ func _prepare(attacker: Node3D, target: NPCBase, marker: Marker3D) -> void:
 # -----------------------------------------------------------------------------
 
 ## Pista de método de captura. Se ejecuta dentro de la animación de cámara.
+## Solo tiene efecto cuando la definición marca [member captures_target].
 func _on_cinematic_capture() -> void:
 	if _state != State.PLAYING or _captured:
+		return
+
+	if _current_definition == null or not _current_definition.captures_target:
 		return
 
 	if not is_instance_valid(_target):
@@ -270,6 +293,9 @@ func _restore(captured: bool, cancelled: bool) -> void:
 
 	_state = State.RESTORING
 
+	var definition := _current_definition
+	var finished_id := _cinematic_id
+
 	animation_player.stop()
 
 	if occlusion_controller != null:
@@ -292,13 +318,12 @@ func _restore(captured: bool, cancelled: bool) -> void:
 	# Reanudar antes de continue_hunt(): HuntManager comprueba la bandera.
 	GameState.end_cinematic()
 
-	if not cancelled:
-		# Los NPC no capturados vuelven a su spawn antes de elegir el nuevo
-		# objetivo, para que el target se seleccione con las posiciones finales.
-		HuntManager.reset_npcs_to_spawn()
-		HuntManager.continue_hunt()
-
-	var finished_id := _cinematic_id
+	if not cancelled and definition != null:
+		# El orden se mantiene para captura: reset de NPCs, luego nuevo objetivo.
+		if definition.resets_npcs_on_finish:
+			HuntManager.reset_npcs_to_spawn()
+		if definition.continues_hunt_on_finish:
+			HuntManager.continue_hunt()
 
 	if cancelled:
 		cinematic_cancelled.emit(finished_id)
@@ -386,6 +411,51 @@ func _restore_animation_players() -> void:
 
 		player.process_mode = int(entry.get("process_mode", Node.PROCESS_MODE_INHERIT))
 		player.speed_scale = float(entry.get("speed_scale", 1.0))
+
+
+# -----------------------------------------------------------------------------
+# DISPARADORES DE CINEMÁTICAS
+# -----------------------------------------------------------------------------
+
+## Reacciona al descubrimiento del Sombrerón mostrando al objetivo de caza
+## actual mientras comienza a escapar. Es un beat visual: no captura, no
+## reinicia NPCs y no continúa la caza.
+func _on_player_discovered() -> void:
+	if _state != State.IDLE or GameState.is_cinematic_active:
+		return
+
+	var target := HuntManager.current_target
+	if target == null or not is_instance_valid(target):
+		return
+
+	var sombreron := _get_sombreron()
+	if sombreron == null:
+		return
+
+	# Si la definición no existe, simplemente no se reproduce.
+	if not _definitions.has(&"descubrimiento_target"):
+		return
+
+	play_cinematic(sombreron, target, &"descubrimiento_target")
+
+
+## Devuelve el Sombrerón del jugador. Se prefiere el nodo real aunque el
+## jugador esté controlando al perro, porque el CinematicMarker vive en él.
+func _get_sombreron() -> Node3D:
+	var player := get_tree().get_first_node_in_group(&"player")
+	if player == null:
+		return null
+
+	var sombreron := player.get_node_or_null("Sombreron") as Node3D
+	if sombreron != null:
+		return sombreron
+
+	if player.has_method(&"get_active_character"):
+		var active := player.get_active_character() as Node3D
+		if active != null and active.name == &"Sombreron":
+			return active
+
+	return null
 
 
 # -----------------------------------------------------------------------------

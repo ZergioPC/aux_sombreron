@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CinematicDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Game/Cinematics/CinematicDefinition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"descubrimiento_target"
+camera_animation = &"descubrimiento_target"
+attacker_animation = &"idle"
+target_animation = &"run"
+captures_target = false
+resets_npcs_on_finish = false
+continues_hunt_on_finish = false
+requires_hunt_target = true
+requires_target = true

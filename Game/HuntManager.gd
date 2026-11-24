@@ -10,6 +10,8 @@ extends Node
 signal target_changed(target)
 ## Se emite cuando un objetivo ha sido capturado. [param target] es el NPC capturado.
 signal target_captured(target)
+## Se emite cuando el objetivo de caza escapa a su zona segura.
+signal target_escaped(target)
 ## Se emite cuando no quedan enemigos disponibles para la caza.
 signal hunt_finished
 
@@ -218,13 +220,33 @@ func _on_npc_escaped(npc: NPCBase) -> void:
 	if npc != current_target:
 		return
 
+	target_escaped.emit(npc)
+
 	# El objetivo llegó a su zona segura: la partida vuelve al estado inicial de
 	# sigilo, igual que ocurre al capturarlo. Solo se limpia GameState; el resto
 	# del flujo de caza (NPC y selección de objetivo) se deja como estaba.
 	GameState.clear_discovery()
 
-	# El NPC está a punto de desaparecer: soltar el objetivo y elegir otro.
+	# El NPC está a punto de desaparecer: soltar el objetivo antes de pedir la
+	# cinemática de reacción. La selección del siguiente objetivo la hace el
+	# controller al terminar, o el fallback si no hay cinemática.
 	_set_current_target(null)
+
+	var controller := get_tree().get_first_node_in_group(
+		&"cinematic_controller"
+	) as CinematicController
+	var sombreron := _get_sombreron()
+
+	if controller != null and sombreron != null:
+		var started := controller.play_cinematic(
+			sombreron, null, &"target_escapo"
+		)
+		if started:
+			# Si la cinemática se cancela, no habrá continue_hunt automático.
+			# Este respaldo evita dejar la caza sin objetivo.
+			_ensure_hunt_continues_after_cinematic(controller, &"target_escapo")
+			return
+
 	select_random_target.call_deferred()
 
 
@@ -261,3 +283,66 @@ func _is_escaping(npc: NPCBase) -> bool:
 	if npc.state_machine == null:
 		return false
 	return npc.state_machine.current_state_name == ESCAPE_STATE
+
+
+## Devuelve el nodo Sombreron del jugador, incluso si no está activo.
+func _get_sombreron() -> Node3D:
+	var player := get_tree().get_first_node_in_group(&"player")
+	if player == null:
+		return null
+
+	var sombreron := player.get_node_or_null("Sombreron") as Node3D
+	if sombreron != null:
+		return sombreron
+
+	if player.has_method(&"get_active_character"):
+		var active := player.get_active_character() as Node3D
+		if active != null and active.name == &"Sombreron":
+			return active
+
+	return null
+
+
+## Respaldo por si la cinemática de escape se cancela: evita dejar la caza sin
+## objetivo. Se conecta una sola vez por solicitud.
+func _ensure_hunt_continues_after_cinematic(
+	controller: CinematicController, cinematic_id: StringName
+) -> void:
+	if controller == null or not is_instance_valid(controller):
+		return
+
+	# Evita conexiones duplicadas si el mismo controller emite varias veces.
+	if controller.cinematic_cancelled.is_connected(_on_escape_cinematic_cancelled):
+		return
+
+	# Guardamos el id esperado en una propiedad temporal de un Callable no es
+	# necesario: filtramos por id en el callback.
+	if not controller.cinematic_finished.is_connected(_on_escape_cinematic_finished):
+		controller.cinematic_finished.connect(_on_escape_cinematic_finished)
+	controller.cinematic_cancelled.connect(_on_escape_cinematic_cancelled)
+
+
+func _on_escape_cinematic_finished(cinematic_id: StringName, _captured: bool) -> void:
+	if cinematic_id != &"target_escapo":
+		return
+	_disconnect_escape_cinematic_callbacks()
+
+
+func _on_escape_cinematic_cancelled(cinematic_id: StringName) -> void:
+	if cinematic_id != &"target_escapo":
+		return
+	_disconnect_escape_cinematic_callbacks()
+	if current_target == null and not GameState.is_cinematic_active:
+		select_random_target.call_deferred()
+
+
+func _disconnect_escape_cinematic_callbacks() -> void:
+	var controller := get_tree().get_first_node_in_group(
+		&"cinematic_controller"
+	) as CinematicController
+	if controller == null or not is_instance_valid(controller):
+		return
+	if controller.cinematic_finished.is_connected(_on_escape_cinematic_finished):
+		controller.cinematic_finished.disconnect(_on_escape_cinematic_finished)
+	if controller.cinematic_cancelled.is_connected(_on_escape_cinematic_cancelled):
+		controller.cinematic_cancelled.disconnect(_on_escape_cinematic_cancelled)
