@@ -1,0 +1,128 @@
+[gd_scene load_steps=3 format=3 uid="uid://bi58l6nv0au4w"]
+
+[ext_resource type="PackedScene" uid="uid://bf6osv13b68pb" path="res://Entities/NpcGirl/Modelo3D/NpcGirl_animation.glb" id="1_0m6i5"]
+[ext_resource type="Material" uid="uid://bom1t4pqxhb7m" path="res://Entities/NpcGirl/Material/Mat_NpcGirl.tres" id="2_rxmyt"]
+
+[node name="NpcGirl_animation" instance=ExtResource("1_0m6i5")]
+
+[node name="NPC_Girl" parent="." index="0"]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="Skeleton3D" parent="NPC_Girl/NPC_GirlRIG" index="0"]
+bones/0/position = Vector3(0, 0.427274, 0.01487)
+bones/0/rotation = Quaternion(0.0251877, 6.40339e-12, 2.54208e-10, 0.999683)
+bones/1/rotation = Quaternion(0.0034795, -3.72299e-07, 1.72828e-09, 0.999994)
+bones/2/position = Vector3(-0.00273871, 0.314777, 6.42518e-08)
+bones/2/rotation = Quaternion(-0.000307058, -1.67859e-05, 0.0543964, 0.998519)
+bones/3/rotation = Quaternion(0.0277408, -0.0406894, -0.827276, 0.559633)
+bones/3/scale = Vector3(1, 1, 1)
+bones/4/rotation = Quaternion(-0.00805682, -0.0138493, -0.276016, 0.961019)
+bones/4/scale = Vector3(1, 1, 1)
+bones/5/rotation = Quaternion(0.0289282, 0.000953418, -0.055875, 0.998018)
+bones/5/scale = Vector3(1, 1, 1)
+bones/6/rotation = Quaternion(0.0277408, 0.0406894, 0.827276, 0.559633)
+bones/6/scale = Vector3(1, 1, 1)
+bones/7/rotation = Quaternion(-0.0735125, -0.0049879, 0.276318, 0.958238)
+bones/7/scale = Vector3(1, 1, 1)
+bones/8/rotation = Quaternion(-0.00338591, -0.00276121, 0.0558149, 0.998432)
+bones/8/scale = Vector3(1, 1, 1)
+bones/9/position = Vector3(0.153413, 0.500567, 0.0292913)
+bones/9/rotation = Quaternion(0.698639, 0.116575, 0.695729, 0.119479)
+bones/9/scale = Vector3(1, 1, 1)
+bones/10/rotation = Quaternion(-0.164981, 0.687588, 0.16498, 0.687594)
+bones/10/scale = Vector3(1, 0.999999, 1)
+bones/11/rotation = Quaternion(0.223595, 0.657217, 0.687281, 0.213813)
+bones/12/rotation = Quaternion(0.672417, -0.21876, -0.21876, 0.672417)
+bones/13/position = Vector3(0.153483, 0.0519542, 0.0597343)
+bones/13/rotation = Quaternion(-0.672417, -0.21876, 0.21876, 0.672417)
+bones/13/scale = Vector3(1, 1, 1)
+bones/14/position = Vector3(-0.153409, 0.500567, 0.0292913)
+bones/14/rotation = Quaternion(-0.708823, 0.0208404, 0.704622, -0.0253621)
+bones/14/scale = Vector3(1, 1, 1)
+bones/15/rotation = Quaternion(-0.135119, -0.694076, -0.135119, 0.694078)
+bones/15/scale = Vector3(1, 0.999999, 1)
+bones/16/rotation = Quaternion(-0.223595, 0.657217, 0.687281, -0.213813)
+bones/16/scale = Vector3(1, 0.999999, 1)
+bones/17/rotation = Quaternion(0.672417, 0.21876, 0.21876, 0.672417)
+bones/18/position = Vector3(-0.153148, 0.0525365, -0.0390513)
+bones/18/rotation = Quaternion(-0.672417, 0.21876, -0.21876, 0.672417)
+bones/18/scale = Vector3(1, 1, 1)
+
+[node name="Brazo_D" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="0"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="Brazo_I" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="1"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="Cabello" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="2"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface21" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="3"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface22" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="4"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface23" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00811267, -5.96046e-08, -0.00753832)
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface24" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="6"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface25" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="7"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface26" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="8"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface27" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="9"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface28" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="10"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface29" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="11"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface30" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="12"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface36" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="13"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface71" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="14"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface72" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="15"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabellopolySurface73" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="16"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="Cabeza" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="17"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabezapolySurface34" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="18"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="CabezapolySurface35" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="19"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="Falda" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="20"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="Pierna_D" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="21"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="Pierna_I" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="22"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="Ruana" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="23"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="Sombrero" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="24"]
+surface_material_override/0 = ExtResource("2_rxmyt")
+
+[node name="Torso" parent="NPC_Girl/NPC_GirlRIG/Skeleton3D" index="25"]
+surface_material_override/0 = ExtResource("2_rxmyt")

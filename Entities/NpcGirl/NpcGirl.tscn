@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://c0runla44rptv"]
+
+[ext_resource type="PackedScene" path="res://NPCSystem/Base/NPCBase.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://bi58l6nv0au4w" path="res://Entities/NpcGirl/Modelo3D/npc_girl_model.tscn" id="2_model"]
+[ext_resource type="Script" path="res://NPCSystem/Behaviors/NormalBehavior.gd" id="3_normal"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npcgirl"]
+radius = 0.35
+height = 2.2
+
+[node name="NpcGirl" instance=ExtResource("1_base")]
+
+[node name="NpcGirl_animation" parent="Model" index="0" instance=ExtResource("2_model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.873594, 0)
+
+[node name="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("CapsuleShape3D_npcgirl")
+
+[node name="Behavior" parent="." index="6"]
+script = ExtResource("3_normal")

@@ -5,6 +5,36 @@
 
 [node name="Borracho_animation" instance=ExtResource("1_borracho")]
 
+[node name="Skeleton3D" parent="Borracho/BorrachoRIG" index="0"]
+bones/0/position = Vector3(-3.39425e-06, 0.414039, 0)
+bones/0/rotation = Quaternion(0.0252182, 0, 0, 0.999682)
+bones/1/rotation = Quaternion(-7.76104e-10, 2.24539e-08, 0.00144513, 0.999999)
+bones/2/rotation = Quaternion(0.0430091, -1.07659e-16, 5.55583e-17, 0.999075)
+bones/3/rotation = Quaternion(0.0528321, 0.00934681, 0.174426, 0.983208)
+bones/4/position = Vector3(0.16849, 0.473963, -0.000674396)
+bones/4/rotation = Quaternion(0.706905, 0.0203394, 0.706718, 0.0205097)
+bones/4/scale = Vector3(1, 1, 1)
+bones/5/rotation = Quaternion(-0.0554133, 0.998464, 4.6378e-08, 7.49743e-08)
+bones/6/rotation = Quaternion(-0.513216, 0.486425, 0.513216, 0.486425)
+bones/6/scale = Vector3(1, 1, 1)
+bones/7/position = Vector3(0.168509, 0.0361165, 0.00105598)
+bones/8/scale = Vector3(1, 1, 1)
+bones/9/position = Vector3(0.159683, 1.12005, 0.0317304)
+bones/9/rotation = Quaternion(-0.00896542, -0.0213104, 0.94763, -0.318531)
+bones/10/rotation = Quaternion(0.00167374, 6.87753e-05, -0.012982, 0.999914)
+bones/10/scale = Vector3(1, 1, 1)
+bones/11/position = Vector3(-0.168579, 0.473963, -0.000674396)
+bones/11/rotation = Quaternion(-0.706738, 0.0195724, 0.706926, -0.0198437)
+bones/11/scale = Vector3(1, 1, 1)
+bones/12/rotation = Quaternion(0.0554123, 0.998464, 3.64074e-08, -7.55432e-08)
+bones/12/scale = Vector3(1, 0.999999, 1)
+bones/14/position = Vector3(-0.168499, 0.0361165, 0.00060936)
+bones/15/scale = Vector3(1, 1, 1)
+bones/16/position = Vector3(-0.16011, 1.03598, 0.0271923)
+bones/16/rotation = Quaternion(0.00845145, -0.0215615, 0.956414, 0.291093)
+bones/17/rotation = Quaternion(0.00167497, -6.70602e-05, 0.0119676, 0.999927)
+bones/17/scale = Vector3(1, 1, 1)
+
 [node name="armL" parent="Borracho/BorrachoRIG/Skeleton3D" index="0"]
 surface_material_override/0 = ExtResource("2_hjotu")
 

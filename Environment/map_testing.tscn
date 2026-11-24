@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://cw5kq0ypvmg5d"]
+[gd_scene load_steps=9 format=3 uid="uid://cw5kq0ypvmg5d"]
 
 [ext_resource type="PackedScene" uid="uid://ui8f0iwkli4l" path="res://Entities/Tramposo/Tramposo.tscn" id="1_2ev4n"]
 [ext_resource type="PackedScene" uid="uid://cknalse3hxgqa" path="res://Entities/Peleador/Peleador.tscn" id="1_p4juy"]
 [ext_resource type="PackedScene" path="res://Entities/Borracho/Borracho.tscn" id="2_borracho"]
 [ext_resource type="PackedScene" uid="uid://b2v6yglnu7xl3" path="res://Entities/NpcBoy/NpcBoy.tscn" id="2_npcboy"]
+[ext_resource type="PackedScene" uid="uid://c0runla44rptv" path="res://Entities/NpcGirl/NpcGirl.tscn" id="2_npcgirl"]
 [ext_resource type="PackedScene" uid="uid://cqcjfafijyups" path="res://Player/Modelo3D/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://dt0tlmrnm0flj" path="res://Game/Cinematics/CinematicController.tscn" id="3_cine"]
 
@@ -74,6 +75,10 @@ safe_zone = NodePath("../../SafeZones/1")
 
 [node name="NpcBoy" parent="Npcs" node_paths=PackedStringArray("safe_zone") instance=ExtResource("2_npcboy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 2)
+safe_zone = NodePath("../../SafeZones/2")
+
+[node name="NpcGirl" parent="Npcs" node_paths=PackedStringArray("safe_zone") instance=ExtResource("2_npcgirl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 2)
 safe_zone = NodePath("../../SafeZones/2")
 
 [node name="Borracho" parent="Npcs" node_paths=PackedStringArray("safe_zone") instance=ExtResource("2_borracho")]
